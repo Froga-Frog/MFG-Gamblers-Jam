@@ -10,6 +10,24 @@ public class AgilityGame : MonoBehaviour
     public Animator gameAnimator;
     private Animator televisionAnim;
 
+    public AudioClip countdownSFX;
+    public AudioClip countdownSFX_GO;
+    public AudioClip sfxStep;
+
+    [UnityEngine.Range(0f, 1f)] public float stepVolume = 0.5f;
+    private AudioSource audioSource;
+    public void PlayCountdownSFX()
+    {
+        AudioSource.PlayClipAtPoint(countdownSFX, Camera.main.transform.position, countdownVolume);
+    }
+
+    [UnityEngine.Range(0f, 1f)] public float countdownVolume = 0.5f;
+
+    public void PlayCountdownSFX_GO()
+    {
+        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position);
+    }
+
     private TypeWriterEffect typeWriter;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +36,7 @@ public class AgilityGame : MonoBehaviour
         gameAnimator = GetComponent<Animator>();
         televisionAnim = GameObject.Find("television").GetComponent<Animator>();
         typeWriter = GameObject.Find("Type Writer").GetComponent<TypeWriterEffect>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -34,9 +53,13 @@ public class AgilityGame : MonoBehaviour
             if (Input.GetKeyDown("space") && (playerRunner.localPosition.x + (0.1f * playerManager.Agility)) < 1.5f)
             {
                 playerRunner.localPosition += new Vector3(0.1f * playerManager.Agility, 0f, 0f);
+                audioSource.pitch = Random.Range(0.8f, 1.2f);
+                audioSource.PlayOneShot(sfxStep, stepVolume);
             } else if (Input.GetKeyDown("space") && (playerRunner.localPosition.x + (0.1f * playerManager.Agility)) >= 1.5f)
             {
                 playerRunner.localPosition = new Vector3(1.5f, playerRunner.localPosition.y, playerRunner.localPosition.z);
+                audioSource.pitch = Random.Range(0.8f, 1.2f);
+                audioSource.PlayOneShot(sfxStep, stepVolume);
                 StopGame(true);
             }
         } else if (playerManager.infoAnimator == null)
