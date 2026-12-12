@@ -25,7 +25,7 @@ public class AgilityGame : MonoBehaviour
 
     public void PlayCountdownSFX_GO()
     {
-        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position);
+        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position, countdownVolume);
     }
 
     private TypeWriterEffect typeWriter;

@@ -1533,7 +1533,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8316196112560160184, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
       propertyPath: m_Name
-      value: SFXClick
+      value: SFX Click
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3826,6 +3826,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3bf1c3edfd759e34284c5cd4009fc1b3, type: 3}
+--- !u!82 &1383852076 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 140096702572393459, guid: 447dd4f20ddd1a44db7a07b2f76f84d2, type: 3}
+  m_PrefabInstance: {fileID: 6746081449990211721}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1397193191
 GameObject:
   m_ObjectHideFlags: 0
@@ -4730,6 +4735,7 @@ MonoBehaviour:
   animator: {fileID: 1648023030}
   playerHealthUI: {fileID: 1054061887}
   typeWriterEffect: {fileID: 1212466854}
+  ambienceSource: {fileID: 1383852076}
 --- !u!1001 &1678509012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6460,63 +6466,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.9012294, y: 0.14634252, z: 7.065852}
   m_Center: {x: 0.07788086, y: 0.7252331, z: 0.0057964325}
---- !u!1001 &6672212369128371858
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -4.39318
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -5.47524
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -6.88011
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4361958431363895984, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8316196112560160184, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
-      propertyPath: m_Name
-      value: GameObject (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 128954593cd8f85459a62c37eeac91ab, type: 3}
 --- !u!1001 &6746081449990211721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6567,7 +6516,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2153522909468525098, guid: 447dd4f20ddd1a44db7a07b2f76f84d2, type: 3}
       propertyPath: m_Name
-      value: GameObject
+      value: BG Ambience
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6599,5 +6548,4 @@ SceneRoots:
   - {fileID: 459911020}
   - {fileID: 1309855565}
   - {fileID: 6746081449990211721}
-  - {fileID: 6672212369128371858}
   - {fileID: 631387739}

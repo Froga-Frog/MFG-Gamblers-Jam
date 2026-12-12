@@ -21,7 +21,9 @@ public class TargetScript : MonoBehaviour
         Debug.Log("HIT!");
         gameObject.GetComponent<Collider>().enabled = false;
         myAnimator.SetTrigger("flip");
-        AudioSource.PlayClipAtPoint(sfxHit, Camera.main.transform.position);
+        AudioSource source = transform.parent.GetComponent<AudioSource>();
+        source.pitch = Random.Range(0.8f, 1.1f);
+        source.PlayOneShot(sfxHit, 0.2f);
     }
 
     public void AddPoints()

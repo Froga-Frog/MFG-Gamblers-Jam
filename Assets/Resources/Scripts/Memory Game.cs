@@ -20,6 +20,25 @@ public class MemoryGame : MonoBehaviour
     private List<string> possibleAnswers = new List<string>();
     private Animator televisionAnim;
     private TMP_Text chosenText;
+
+    public AudioClip countdownSFX;
+    public AudioClip countdownSFX_GO;
+    [UnityEngine.Range(0f, 1f)] public float countdownVolume = 0.5f;
+
+    public void PlayCountdownSFX()
+    {
+        AudioSource.PlayClipAtPoint(countdownSFX, Camera.main.transform.position, countdownVolume);
+    }
+
+    public void PlayCountdownSFX_GO()
+    {
+        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position, countdownVolume);
+    }
+
+    public AudioClip sfxStep;
+    [UnityEngine.Range(0f, 1f)] public float stepVolume = 0.5f;
+    private AudioSource audioSource;
+    private bool hasPlayedAppearSFX = false;
     private bool hasAnswered = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,6 +53,7 @@ public class MemoryGame : MonoBehaviour
         }
         televisionAnim = GameObject.Find("television").GetComponent<Animator>();
         chosenText = GameObject.Find("Input Text").GetComponent<TMP_Text>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -115,7 +135,11 @@ public class MemoryGame : MonoBehaviour
         {
             Destroy(objectToDestroy);
         }
-
+        if (!hasPlayedAppearSFX)
+        {
+            audioSource.PlayOneShot(sfxStep, stepVolume);
+            hasPlayedAppearSFX = true;
+        }
 
     }
     public void StartGame()

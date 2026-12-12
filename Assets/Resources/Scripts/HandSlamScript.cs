@@ -10,6 +10,7 @@ public class HandSlamScript : MonoBehaviour
     public Animator playerHealthUI;
 
     public TypeWriterEffect typeWriterEffect;
+    public AudioSource ambienceSource;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,6 +29,7 @@ public class HandSlamScript : MonoBehaviour
     { 
         cursorManager.currentTargetIndex = 1;
         audioSource.Play();
+        ambienceSource.Stop();
     }
 
     public void TriggerSlamHand()

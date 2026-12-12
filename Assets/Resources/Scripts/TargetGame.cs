@@ -36,7 +36,7 @@ public class TargetGame : MonoBehaviour
 
     public void PlayCountdownSFX_GO()
     {
-        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position);
+        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position, countdownVolume);
     }
     private bool gameHasStarted = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
