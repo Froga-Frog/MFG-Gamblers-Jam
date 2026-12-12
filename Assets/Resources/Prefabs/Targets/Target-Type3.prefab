@@ -70,8 +70,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b67f39e0faaea14693df6002ae34b6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetScript
-  origin: {x: 0, y: 0, z: 0}
-  sfxHit: {fileID: 8300000, guid: 5331452b9490ee24d9468737772e2210, type: 3}
 --- !u!65 &767581100373110839
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -18,8 +18,6 @@ public class PlayerHealthManager : MonoBehaviour
     public float Processing; // Determines how long you get to solve problem.
     public Animator infoAnimator;
     public Canvas uiCanvas;
-    public AudioSource sfxSource;
-    public AudioClip sfxWager;
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -58,7 +56,6 @@ public class PlayerHealthManager : MonoBehaviour
         {
             button.GenerateRandomGame();
         }
-        sfxSource.PlayOneShot(sfxWager);
     }
 
     public void LostGame()
