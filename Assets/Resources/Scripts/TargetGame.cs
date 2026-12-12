@@ -24,6 +24,8 @@ public class TargetGame : MonoBehaviour
     private CountdownScript countdown;
 
     public AudioClip countdownSFX;
+    public AudioClip countdownSFX_GO;
+
 
     public void PlayCountdownSFX()
     {
@@ -31,8 +33,6 @@ public class TargetGame : MonoBehaviour
     }
 
     [UnityEngine.Range(0f, 1f)] public float countdownVolume = 0.5f;
-
-    public AudioClip countdownSFX_GO;
 
     public void PlayCountdownSFX_GO()
     {
