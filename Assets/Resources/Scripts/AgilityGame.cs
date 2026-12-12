@@ -10,6 +10,22 @@ public class AgilityGame : MonoBehaviour
     public Animator gameAnimator;
     private Animator televisionAnim;
 
+    public AudioClip countdownSFX;
+
+    public void PlayCountdownSFX()
+    {
+        AudioSource.PlayClipAtPoint(countdownSFX, Camera.main.transform.position, countdownVolume);
+    }
+
+    [UnityEngine.Range(0f, 1f)] public float countdownVolume = 0.5f;
+
+    public AudioClip countdownSFX_GO;
+
+    public void PlayCountdownSFX_GO()
+    {
+        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position);
+    }
+
     private TypeWriterEffect typeWriter;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

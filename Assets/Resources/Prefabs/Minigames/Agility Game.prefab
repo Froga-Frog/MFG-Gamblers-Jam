@@ -54,6 +54,8 @@ MonoBehaviour:
   enemyRunner: {fileID: 8309267743524490605}
   playerManager: {fileID: 0}
   gameAnimator: {fileID: 0}
+  countdownSFX: {fileID: 8300000, guid: 0090d8a51912896419f1748ccbaa6223, type: 3}
+  countdownSFX_GO: {fileID: 8300000, guid: 436400e917573844db886e0342692894, type: 3}
 --- !u!95 &7734727289776402914
 Animator:
   serializedVersion: 7
