@@ -21,6 +21,8 @@ public class TargetGame : MonoBehaviour
     private PlayerHealthManager playerManager;
     public float totalTime;
     private TypeWriterEffect typeWriter;
+    private CountdownScript countdown;
+    private bool gameHasStarted = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,14 +31,17 @@ public class TargetGame : MonoBehaviour
         target3 = Resources.Load<GameObject>("Prefabs/Targets/Target-Type1");
         playerManager = GameObject.Find("Player Health").GetComponent<PlayerHealthManager>();
         typeWriter = GameObject.Find("Type Writer").GetComponent<TypeWriterEffect>();
+        countdown = GetComponent<CountdownScript>();
+        countdown.timeRemaining = 45f * playerManager.Dexterity;
     }
 
     // Update is called once per frame
     void Update()
     {
+        countdown.timerIsRunning = gameIsOn;
         if (gameIsOn)
         {
-            totalTime += Time.deltaTime;
+            gameHasStarted = true;
             elapsedTime += Time.deltaTime;
             if (activeTargets.Count <= 4 && elapsedTime >= 1f)
             {
@@ -46,15 +51,16 @@ public class TargetGame : MonoBehaviour
             if (points >= 15f)
             {
                 EndGame(true);
-            } else if (totalTime >= 30f * playerManager.Dexterity)
+            } else if (countdown.timeRemaining <= 0)
             {
                 EndGame(false);
             }
         }
-        if (totalTime >= 1f && activeTargets.Count <= 0 && !gameIsOn)
+        if (activeTargets.Count <= 0 && !gameIsOn && gameHasStarted)
         {
             Debug.Log("Ending Game...");
             typeWriter.Next();
+            countdown.text.text = "";
             Destroy(gameObject);
         }
     }
@@ -117,5 +123,6 @@ public class TargetGame : MonoBehaviour
     {
         playerManager.TVAnimator.SetBool("tvIsDown", false);
         gameIsOn = true;
+        countdown.timerIsRunning = true;
     }
 }
