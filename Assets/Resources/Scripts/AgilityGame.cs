@@ -64,7 +64,6 @@ public class AgilityGame : MonoBehaviour
             }
         } else if (playerManager.infoAnimator == null)
         {
-            Debug.Log("ahhhh");
             typeWriter.Next();
             Destroy(gameObject);
         }

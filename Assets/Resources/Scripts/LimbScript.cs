@@ -7,10 +7,12 @@ public class LimbScript : MonoBehaviour
     public int myLevel = 1;
     private Image myImage;
     private PlayerHealthManager playerManager;
+    private Button button;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         myImage = transform.GetChild(0).GetComponent<Image>();
+        button = gameObject.GetComponent<Button>();
     }
 
     // Update is called once per frame
@@ -18,6 +20,7 @@ public class LimbScript : MonoBehaviour
     {
         if (myLevel == -1)
         {
+            button.interactable = false;
             // Then you DIE
         } else if (myLevel == 0)
         {
@@ -31,6 +34,7 @@ public class LimbScript : MonoBehaviour
         {
             // Limb is upgraded
             myImage.color = Color.teal;
+            button.interactable = false;
         }
     }
 }

@@ -126,6 +126,7 @@ public class TypeWriterEffect : MonoBehaviour
         playerSFX.Play();
         yield return new WaitForSeconds(seconds / 2);
         currentIndex = 7;
+        // We need to check if that limb we just hurt is now on -1, if so, we gotta die.
         Next();
     }
     
