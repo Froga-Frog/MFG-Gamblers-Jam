@@ -129,7 +129,6 @@ public class TargetGame : MonoBehaviour
         {
             if (!child.name.Contains("Countdown")) // Ignore countdown
             {
-                Debug.Log("Triggering Anim on" + child.name);
                 child.GetComponent<Animator>().SetTrigger("flip");
             }
         }
