@@ -135,6 +135,9 @@ public class PlayerHealthManager : MonoBehaviour
         else if (gameChosen ==3) // Processor
         {
             TVAnimator.SetBool("tvIsDown", true);
+            var info = Instantiate(Resources.Load("Prefabs/InfoGraphics/InfoGraphic-Nums"), uiCanvas.transform);
+            infoAnimator = info.GetComponent<Animator>();
+            infoAnimator.SetTrigger("pressNums");
         }
     }
 
