@@ -154,9 +154,6 @@ MonoBehaviour:
   gameIsOn: 0
   elapsedTime: 0
   totalTime: 0
-  countdownSFX: {fileID: 8300000, guid: 0090d8a51912896419f1748ccbaa6223, type: 3}
-  countdownVolume: 0.15
-  countdownSFX_GO: {fileID: 8300000, guid: 436400e917573844db886e0342692894, type: 3}
 --- !u!95 &3650186842468144848
 Animator:
   serializedVersion: 7

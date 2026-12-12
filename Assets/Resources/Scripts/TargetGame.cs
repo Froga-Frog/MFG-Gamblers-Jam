@@ -22,22 +22,6 @@ public class TargetGame : MonoBehaviour
     public float totalTime;
     private TypeWriterEffect typeWriter;
     private CountdownScript countdown;
-
-    public AudioClip countdownSFX;
-    public AudioClip countdownSFX_GO;
-
-
-    public void PlayCountdownSFX()
-    {
-        AudioSource.PlayClipAtPoint(countdownSFX, Camera.main.transform.position, countdownVolume);
-    }
-
-    [UnityEngine.Range(0f, 1f)] public float countdownVolume = 0.5f;
-
-    public void PlayCountdownSFX_GO()
-    {
-        AudioSource.PlayClipAtPoint(countdownSFX_GO, Camera.main.transform.position);
-    }
     private bool gameHasStarted = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
