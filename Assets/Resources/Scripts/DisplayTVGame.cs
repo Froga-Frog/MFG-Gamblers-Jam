@@ -24,6 +24,12 @@ public class DisplayTVGame : MonoBehaviour
         } else if (typeOfGame == 1)
         {
             Instantiate(Resources.Load("Prefabs/Minigames/Agility Game"));
+        } else if (typeOfGame == 2)
+        {
+
+        } else if (typeOfGame == 3)
+        {
+
         }
-    }
+    } 
 }
