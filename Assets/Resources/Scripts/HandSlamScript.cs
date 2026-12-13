@@ -13,6 +13,7 @@ public class HandSlamScript : MonoBehaviour
     public AudioSource ambienceSource;
     public AudioSource Music;
     public AudioSource Ambience;
+    public FlickerLight flickerLight;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,6 +33,7 @@ public class HandSlamScript : MonoBehaviour
         cursorManager.currentTargetIndex = 1;
         audioSource.Play();
         ambienceSource.Stop();
+        flickerLight.StopFlickering();
     }
 
     public void TriggerSlamHand()
