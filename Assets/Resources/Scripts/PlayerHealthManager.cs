@@ -110,11 +110,6 @@ public class PlayerHealthManager : MonoBehaviour
                 Agility += 0.5f * limb.myLevel;
             }
         }
-
-        if (Processing == 1f && Dexterity == 2f && Agility == 2f) // We are ready to OVERCLOCK
-        {
-            overclock.SetActive(true);
-        }
         
         // -1 = Dead, if any limb reaches -1, you die.
         //  0 = Critical, we won't add anything

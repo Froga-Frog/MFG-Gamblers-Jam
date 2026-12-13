@@ -51,6 +51,11 @@ public class TypeWriterEffect : MonoBehaviour
             Animator anim = GameObject.Find("End Canvas").GetComponent<Animator>();
             anim.SetTrigger("end");
         }
+        if (currentIndex == 7 && isDead && !end)
+        {
+            Debug.Log("Loading new scene");
+            SceneManager.LoadScene("Main");
+        }
     }
 
     public void Next()
@@ -70,15 +75,16 @@ public class TypeWriterEffect : MonoBehaviour
             Animator anim = GameObject.Find("End Canvas").GetComponent<Animator>();
             anim.SetTrigger("end");
         }
-        else if (currentIndex == 6 && isDead && !end)
-        {
-            Debug.Log("Loading new scene");
-            SceneManager.LoadScene("Main");
-        }
         
         else if (currentIndex == 7)
         {
             playerHealth.SetBool("isUp", true);
+            PlayerHealthManager manager = playerHealth.GetComponent<PlayerHealthManager>();
+            if (manager.Dexterity == 2f && manager.Agility == 2f && manager.Processing == 1f)
+            {
+                manager.overclock.SetActive(true);
+                return;
+            }
         }
         else if (currentIndex == 8)
         {

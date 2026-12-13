@@ -12,6 +12,7 @@ public class HandSlamScript : MonoBehaviour
     public TypeWriterEffect typeWriterEffect;
     public AudioSource ambienceSource;
     public AudioSource Music;
+    public AudioSource Ambience;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -52,5 +53,10 @@ public class HandSlamScript : MonoBehaviour
     public void TriggerAmbience2()
     {
         Music.Play();
+    }
+
+    public void StopAmbience()
+    {
+        Ambience.Stop();
     }
 }
