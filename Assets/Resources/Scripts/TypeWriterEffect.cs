@@ -3,6 +3,7 @@ using JetBrains.Annotations;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TypeWriterEffect : MonoBehaviour
 {
@@ -23,6 +24,8 @@ public class TypeWriterEffect : MonoBehaviour
     public Animator gameSelectAnimator;
     public Animator playerHealth;
     public ScreenColorScript screenColor;
+    public bool isDead;
+    public bool end;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -41,7 +44,11 @@ public class TypeWriterEffect : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (currentIndex == 7 && isDead && end)
+        {
+            Animator anim = GameObject.Find("End Canvas").GetComponent<Animator>();
+            anim.SetTrigger("end");
+        }
     }
 
     public void Next()
@@ -49,10 +56,25 @@ public class TypeWriterEffect : MonoBehaviour
         if (currentIndex == 5)
         {
             rightButton.interactable = false;
-        } else if (currentIndex == 6)
+        } 
+        else if (currentIndex == 6)
         {
             leftButton.interactable = false;
-        }else if( currentIndex == 7)
+            
+        }
+        else if (currentIndex == 6 && isDead && end)
+        {
+            Debug.Log("ahh");
+            Animator anim = GameObject.Find("End Canvas").GetComponent<Animator>();
+            anim.SetTrigger("end");
+        }
+        else if (currentIndex == 6 && isDead && !end)
+        {
+            Debug.Log("Loading new scene");
+            SceneManager.LoadScene("Main");
+        }
+        
+        else if (currentIndex == 7)
         {
             playerHealth.SetBool("isUp", true);
         }
@@ -116,7 +138,7 @@ public class TypeWriterEffect : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
         screenColor.bloom.tint.value = Color.red;
-        screenColor.bloom.intensity.value = 5f;
+        screenColor.bloom.intensity.value = 20f;
         ParticleSystem ps = Instantiate(Resources.Load<ParticleSystem>("Prefabs/Sparks/Sparks"));
         GameObject cam = GameObject.Find("Camera");
         Destroy(ps, 5);
@@ -126,7 +148,10 @@ public class TypeWriterEffect : MonoBehaviour
         playerSFX.Play();
         yield return new WaitForSeconds(seconds / 2);
         currentIndex = 7;
-        // We need to check if that limb we just hurt is now on -1, if so, we gotta die.
+        if (playerHealth.gameObject.GetComponent<PlayerHealthManager>().wagerBet.GetComponent<LimbScript>().myLevel == -1)
+        {
+            SceneManager.LoadScene("Dead");
+        }
         Next();
     }
     

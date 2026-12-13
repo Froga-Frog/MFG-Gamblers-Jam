@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerHealthManager : MonoBehaviour
@@ -20,6 +21,8 @@ public class PlayerHealthManager : MonoBehaviour
     public Canvas uiCanvas;
     public AudioSource sfxSource;
     public AudioClip sfxWager;
+
+    public GameObject overclock;
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -107,6 +110,11 @@ public class PlayerHealthManager : MonoBehaviour
                 Agility += 0.5f * limb.myLevel;
             }
         }
+
+        if (Processing == 1f && Dexterity == 2f && Agility == 2f) // We are ready to OVERCLOCK
+        {
+            overclock.SetActive(true);
+        }
         
         // -1 = Dead, if any limb reaches -1, you die.
         //  0 = Critical, we won't add anything
@@ -130,7 +138,7 @@ public class PlayerHealthManager : MonoBehaviour
             infoAnimator = info.GetComponent<Animator>();
             infoAnimator.SetTrigger("mashSpace");
 
-        }else if (gameChosen == 2) // Luck
+        }else if (gameChosen == 2) // Luck (SCRAPPED)
         {
             TVAnimator.SetBool("tvIsDown", true);
             
@@ -143,5 +151,8 @@ public class PlayerHealthManager : MonoBehaviour
             infoAnimator.SetTrigger("pressNums");
         }
     }
-
+    public void LoadEnding()
+    {
+        SceneManager.LoadScene("The End");
+    }
 }

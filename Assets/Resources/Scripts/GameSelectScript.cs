@@ -28,6 +28,10 @@ public class GameSelectScript : MonoBehaviour , IPointerEnterHandler , IPointerE
         {
             AssignProperText();
         }
+        if (myTypeOfGame == 2) // Luck is scrapped so stop it from spawning, no timne to take it out of the code
+        {
+            GenerateRandomGame();
+        }
     }
 
     public void GenerateRandomGame()
@@ -68,11 +72,6 @@ public class GameSelectScript : MonoBehaviour , IPointerEnterHandler , IPointerE
         {
             text.text = "AGILITY<br>" +
                 "PROVE YOUR ROBOTIC ABILITIES.";
-        }
-        else if (myTypeOfGame == 2)
-        {
-            text.text = "LUCK<br>" +
-            "ARE YOU FEELING LUCKY?";
         }
         else if (myTypeOfGame == 3)
         {

@@ -13,7 +13,7 @@ public class ButtonScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (typeWriterEffect.currentIndex == 6)
+        if (typeWriterEffect.currentIndex == 6 && !typeWriterEffect.isDead)
         {
             GetComponent<UnityEngine.UI.Button>().onClick.RemoveAllListeners();
             GetComponent<UnityEngine.UI.Button>().onClick.AddListener(handSlamScript.TriggerSlamHand);

@@ -11,6 +11,7 @@ public class HandSlamScript : MonoBehaviour
 
     public TypeWriterEffect typeWriterEffect;
     public AudioSource ambienceSource;
+    public AudioSource Music;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -47,5 +48,9 @@ public class HandSlamScript : MonoBehaviour
         playerHealthUI.gameObject.SetActive(true); // Make sure its active
         typeWriterEffect.Next();
         playerHealthUI.SetBool("isUp", true);
+    }
+    public void TriggerAmbience2()
+    {
+        Music.Play();
     }
 }
