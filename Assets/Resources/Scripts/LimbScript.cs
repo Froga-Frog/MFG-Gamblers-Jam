@@ -37,4 +37,15 @@ public class LimbScript : MonoBehaviour
             button.interactable = false;
         }
     }
+
+    public void DisableSiblings()
+    {
+        foreach (Transform child in gameObject.transform.parent.transform)
+        {
+            if (child.name != "Torso")
+            {
+                child.GetComponent<Button>().interactable = false;
+            }
+        }
+    }
 }

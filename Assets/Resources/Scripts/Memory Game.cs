@@ -21,6 +21,8 @@ public class MemoryGame : MonoBehaviour
 
     public AudioClip countdownSFX;
     public AudioClip countdownSFX_GO;
+
+    private string myInput;
     [UnityEngine.Range(0f, 1f)] public float countdownVolume = 0.5f;
 
     public void PlayCountdownSFX()
@@ -68,12 +70,16 @@ public class MemoryGame : MonoBehaviour
         }
         if (gameIsOn && hasInstantiatedTargets && transform.childCount == 0)
         {
-            var myInput = Input.inputString;
             if (hasAskedQuestion == false)
             {
                 typeWriter.currentIndex = 12;
                 typeWriter.Next();
+                
                 hasAskedQuestion = true;
+            }
+            if (!hasAnswered)
+            {
+                myInput = Input.inputString;
             }
             if (myInput != null && possibleAnswers.Contains(myInput) && !hasAnswered) // If its a valid answer, then continue
             {

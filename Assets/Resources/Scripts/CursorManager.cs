@@ -23,11 +23,11 @@ public class CursorManager : MonoBehaviour
     {
         cursorPosition = Input.mousePosition;
         LookAt(targets[currentTargetIndex]);
-        if ((cursorPosition.y < Screen.height - (Screen.height + 1)) && isLookingAcross)
+        if ((cursorPosition.y < Screen.height - (Screen.height - 100)) && isLookingAcross)
         {
             currentTargetIndex = 0;
         }
-        else if ((cursorPosition.y > Screen.height - 1) && !isLookingAcross)
+        else if ((cursorPosition.y > Screen.height - 100) && !isLookingAcross)
         {
             currentTargetIndex = 1;
         }

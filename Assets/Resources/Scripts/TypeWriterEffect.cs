@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class TypeWriterEffect : MonoBehaviour
 {
@@ -26,6 +27,9 @@ public class TypeWriterEffect : MonoBehaviour
     [UnityEngine.Range(0f, 1f)] public float headRingVolume = 0.5f;
     public bool isDead;
     public bool end;
+    public GameObject game1;
+    public GameObject game2;
+    public GameObject game3;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -78,6 +82,14 @@ public class TypeWriterEffect : MonoBehaviour
         {
             playerHealth.SetBool("isUp", true);
             PlayerHealthManager manager = playerHealth.GetComponent<PlayerHealthManager>();
+            foreach(Transform child in manager.gameObject.transform)
+            {
+                if (child.name != "Torso")
+                {
+                    child.gameObject.GetComponent<Button>().interactable = true;
+                }
+                
+            }
             if (manager.Dexterity == 2f && manager.Agility == 2f && manager.Processing == 1f)
             {
                 manager.overclock.SetActive(true);
@@ -87,6 +99,9 @@ public class TypeWriterEffect : MonoBehaviour
         else if (currentIndex == 8)
         {
             gameSelectAnimator.SetBool("gamePopUp", true);
+            game1.GetComponent<Button>().interactable = true;
+            game2.GetComponent<Button>().interactable = true;
+            game3.GetComponent<Button>().interactable = true;
         } 
         SetText(possibleText[currentIndex]);
     }

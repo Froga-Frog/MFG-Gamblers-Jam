@@ -16,6 +16,7 @@ public class GameSelectScript : MonoBehaviour , IPointerEnterHandler , IPointerE
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gameObject.GetComponent<Button>().interactable = true;
         GenerateRandomGame();
         myAnimator = transform.parent.GetComponent<Animator>();
         
