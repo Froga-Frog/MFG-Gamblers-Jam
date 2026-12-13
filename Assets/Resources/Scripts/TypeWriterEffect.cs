@@ -24,6 +24,8 @@ public class TypeWriterEffect : MonoBehaviour
     public Animator gameSelectAnimator;
     public Animator playerHealth;
     public ScreenColorScript screenColor;
+    public AudioClip sfxHeadRing;
+    [UnityEngine.Range(0f, 1f)] public float headRingVolume = 0.5f;
     public bool isDead;
     public bool end;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -146,6 +148,11 @@ public class TypeWriterEffect : MonoBehaviour
         AudioSource playerSFX = GameObject.Find("PlayerHurtAudio").GetComponent<AudioSource>();
         playerSFX.clip = Resources.Load<AudioClip>("Art Assets/Audio/SFX/Hurt");
         playerSFX.Play();
+        GameObject wagered = playerHealth.gameObject.GetComponent<PlayerHealthManager>().wagerBet;
+        if (wagered.name.Contains("Head"))
+        {
+            playerSFX.PlayOneShot(sfxHeadRing, headRingVolume);
+        }
         yield return new WaitForSeconds(seconds / 2);
         currentIndex = 7;
         if (playerHealth.gameObject.GetComponent<PlayerHealthManager>().wagerBet.GetComponent<LimbScript>().myLevel == -1)
